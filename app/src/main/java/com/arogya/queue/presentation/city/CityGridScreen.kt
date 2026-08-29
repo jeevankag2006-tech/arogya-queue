@@ -1,0 +1,35 @@
+package com.arogya.queue.presentation.city
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.arogya.queue.core.ui.components.AQHospitalCard
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CityGridScreen(
+    viewModel: CityViewModel = hiltViewModel()
+) {
+    val hospitals by viewModel.hospitalsState.collectAsState()
+
+    Scaffold(
+        topBar = { TopAppBar(title = { Text("Arogya City Grid") }) }
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier.padding(padding).fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(hospitals) { hospital ->
+                AQHospitalCard(hospital = hospital)
+            }
+        }
+    }
+}
